@@ -11,16 +11,19 @@ set -eu
 REF="${1:-main}"
 REPO="https://github.com/BristolFlightLab/flightlab-brand.git"
 DEST="${DEST:-assets}"
+# Which files to take. Default: everything. A template that only needs the
+# shared chrome sets this, so it doesn't ship another unit's mark.
+FILES="${FILES:-*.svg}"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 git clone --quiet --depth 1 --branch "$REF" "$REPO" "$tmp/brand"
 
 mkdir -p "$DEST"
-for f in "$tmp"/brand/*.svg; do
+for f in $(cd "$tmp/brand" && ls $FILES); do
+  set -- "$tmp/brand/$f"
+  f="$1"
   cp "$f" "$DEST/$(basename "$f")"
 done
-( cd "$tmp/brand" && git rev-parse HEAD ) > "$DEST/../BRAND-VERSION.tmp" 2>/dev/null || true
 printf '%s\n%s\n' "$REF" "$(cd "$tmp/brand" && git rev-parse HEAD)" > BRAND-VERSION
-rm -f "$DEST/../BRAND-VERSION.tmp"
 echo "brand assets synced from $REF into $DEST"
