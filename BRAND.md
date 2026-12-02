@@ -10,7 +10,7 @@ read it; to reuse any of it elsewhere, please ask.
 
 - The University of Bristol name, crest and logo.
 - The Bristol Flight Lab name, bird-and-aircraft mark and wordmark.
-- The colour palette, including Bristol red `#B01C2E` and the six accent colours.
+- The colour palette, including University Red `#A6192E` (Pantone 187) and the six accent colours.
 - The visual design of the slide and page layouts, including the red bands and
   rule, the slanted edge, and the placement of the marks.
 
